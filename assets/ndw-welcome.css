@@ -1,40 +1,36 @@
-.ndw-welcome{min-width:0;margin:0 0 1.15rem;align-self:start;color:var(--color-fg,#191934)}
-.ndw-welcome-screen{display:grid;position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;aspect-ratio:16/9;min-width:0;border:1px solid color-mix(in srgb,var(--color-accent,#4f46e5) 32%,var(--color-line,#e4e4ed));border-radius:clamp(.9rem,2vw,1.25rem);background:#10112d;box-shadow:0 .65rem 1.9rem rgba(25,21,69,.12);scroll-margin-block:5rem}
-.ndw-welcome-screen picture,.ndw-welcome-screen video,.ndw-welcome-play{grid-area:1/1}
-.ndw-welcome-screen picture,.ndw-welcome-screen img,.ndw-welcome-screen video{display:block;width:100%;height:100%;min-height:0;min-width:0;object-fit:contain}
-.ndw-welcome-screen picture{background:#10112d}
-.ndw-welcome-screen video{position:absolute;inset:0;z-index:2;background:#10112d;color:#fff}
-.ndw-welcome-play:not([hidden]){display:flex;position:absolute;bottom:.8rem;left:.8rem;align-items:center;justify-content:center;gap:.42rem;max-width:calc(100% - 1.6rem);padding:.42rem .8rem .42rem .55rem;min-height:44px;min-width:44px;color:#17153e;background:#fff;z-index:1;border:1px solid rgba(255,255,255,.45);border-radius:999px;line-height:1.15;font-weight:700;font-size:.82rem;box-shadow:0 .24rem 1rem rgba(0,0,0,.22);cursor:pointer}
-.ndw-welcome-play:not([hidden]):hover{background:#e9e7ff;color:#161143}
-.ndw-welcome-play svg{width:1.15rem;height:1.15rem;flex:none}
-.ndw-welcome-screen :is(button,video):focus-visible{outline:3px solid #b7adff;outline-offset:-4px}
-.ndw-welcome-caption{font-size:.67rem;font-weight:600;color:var(--color-muted,#5d5d78);margin:.55rem 0 0;display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap}
-.ndw-welcome-caption span:first-child{font-size:.6rem;letter-spacing:.115em;font-weight:760}
+/* Responsive welcome film: one hero, two native framings. */
+.ndw-welcome{min-width:0;margin:0 0 1.18rem;color:var(--color-fg,#191934)}
+.ndw-welcome-screen{position:relative;display:block;isolation:isolate;overflow:hidden;aspect-ratio:16/9;width:100%;border:1px solid color-mix(in srgb,var(--color-accent,#4f46e5) 34%,var(--color-line,#e4e4ed));border-radius:clamp(.85rem,2vw,1.25rem);background:#10112d;box-shadow:0 .75rem 2.15rem rgba(25,21,69,.18)}
+.ndw-welcome-screen :is(picture,video){position:absolute;inset:0;display:block;width:100%;height:100%}
+.ndw-welcome-screen :is(img,video){display:block;width:100%;height:100%;object-fit:contain}
+.ndw-welcome-screen video{z-index:2;background:#10112d}
+.ndw-welcome-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.2rem .5rem;margin-top:.48rem}
+.ndw-welcome-caption{display:grid;gap:.15rem;font-size:.72rem;font-weight:570;color:var(--color-muted,#5d5d78);margin:0;line-height:1.25}
+.ndw-welcome-caption span:first-child{font-size:.62rem;letter-spacing:.115em;font-weight:760}
 .ndw-welcome-caption a{text-decoration:underline;text-underline-offset:2px}
+.ndw-welcome-controls{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.3rem}
+.ndw-welcome-controls button{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;min-height:44px;min-width:44px;padding:.4rem .63rem;border-radius:999px;border:1px solid var(--color-line,#d7d2e8);background:var(--color-card,#fff);color:var(--color-fg,#17153e);font:700 .75rem/1.15 var(--font-display,system-ui);cursor:pointer;white-space:nowrap}
+.ndw-welcome-controls button:hover{background:color-mix(in srgb,var(--color-card,#fff) 89%,var(--color-accent,#4f46e5))}
+.ndw-welcome-controls button:focus-visible{outline:2px solid var(--color-accent,#4f46e5);outline-offset:2px}
+.ndw-welcome-controls svg{width:1.05rem;height:1.05rem;flex:none}
+.ndw-welcome[data-cut="mobile"] .ndw-welcome-screen{aspect-ratio:9/16}
 @media(min-width:48rem){
-  .ndw-shell:has(>.ndw-welcome){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.96fr);column-gap:clamp(1rem,4vw,3.7rem);align-items:start}
+  .ndw-shell:has(>.ndw-welcome){display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:clamp(1.05rem,3vw,3.25rem);align-items:start}
   .ndw-shell:has(>.ndw-welcome)>:is(.ndw-kicker,h1,.ndw-intro){grid-column:1}
   .ndw-shell:has(>.ndw-welcome)>:is(.ndw-grid,.ndw-campaign){grid-column:1/-1}
   .ndw-shell:has(>.ndw-welcome)>.ndw-kicker{grid-row:1}
-  .ndw-shell:has(>.ndw-welcome)>h1{grid-row:2}
+  .ndw-shell:has(>.ndw-welcome)>h1{grid-row:2;font-size:clamp(2.35rem,4.55vw,4.3rem)}
   .ndw-shell:has(>.ndw-welcome)>.ndw-intro{grid-row:3}
   .ndw-shell>.ndw-welcome{grid-column:2;grid-row:1/span 3;align-self:center}
-  .ndw-shell:has(>.ndw-welcome)>h1{font-size:clamp(2.35rem,5.4vw,4.75rem)}
+  .ndw-welcome[data-cut="mobile"] .ndw-welcome-screen{max-width:18rem;margin-inline:auto}
 }
 @media(max-width:47.999rem){
-  .ndw-welcome{display:flex;align-items:center;gap:clamp(.7rem,3vw,1.05rem);max-width:100%}
-  .ndw-welcome-screen{aspect-ratio:9/16;width:clamp(7.05rem,36vw,10.2rem);flex:none}
-  .ndw-welcome[data-cut="mobile"]{display:block;margin-bottom:1rem}
-  .ndw-welcome[data-cut="mobile"] .ndw-welcome-screen{width:min(100%,24rem,calc((100svh - 8.5rem)*9/16));margin-inline:auto}
-  .ndw-welcome-caption{flex-direction:column;gap:.2rem;margin:0;max-width:14ch;line-height:1.4;font-size:.78rem}
-  .ndw-welcome[data-cut="mobile"] .ndw-welcome-caption{margin:.5rem auto 0;max-width:24rem;flex-direction:row}
-  .ndw-welcome-play:not([hidden]){bottom:.4rem;left:.4rem;max-width:calc(100% - .8rem);padding-inline:.4rem .52rem;gap:.25rem;font-size:.7rem}
-  .ndw-welcome-play svg{width:.82rem;height:.82rem}
+  #top:has(.ndw-welcome){padding-top:4.65rem}
+  .ndw-welcome{width:min(100%,22rem,calc(max(25rem,100svh - 8.3rem)*.5625));margin:0 auto 1.18rem}
+  .ndw-welcome[data-cut="desktop"]{width:100%}
+  .ndw-shell:has(>.ndw-welcome)>.ndw-kicker{margin-top:.32rem}
+  .ndw-welcome-bar{row-gap:.35rem}
 }
-@media(max-width:21rem){.ndw-welcome-play:not([hidden]){padding-inline:.36rem}.ndw-welcome-play svg{display:none}}
-.ndw-welcome[data-cut="desktop"] .ndw-welcome-screen{aspect-ratio:16/9}
-.ndw-welcome[data-cut="mobile"] .ndw-welcome-screen{aspect-ratio:9/16}
-@media(min-width:48rem){.ndw-welcome[data-cut="mobile"] .ndw-welcome-screen{max-width:min(100%,20rem);margin-inline:auto}}
 @media(prefers-reduced-motion:reduce){.ndw-welcome *{animation:none!important;transition:none!important}}
 /* Keep existing proof tiles inside the viewport at narrow widths. */
 #websites + section > .grid > div{min-width:0}
